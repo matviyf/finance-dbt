@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: "Fact table containing orders and payment information."
+    columns:
+      - name: customer_id
+        description: "Customers identifier."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+      - name: order_id
+        description: "Unique order identifier."
+        data_tests:
+          - unique
+          - not_null
+      - name: status
+        description: "Current order status."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - completed
+                  - returned
+                  - placed
+                  - shipped
+
+  - name: dim_customers
+    description: "Customer dimension with order history and lifetime value."
+    columns:
+      - name: customer_id
+        description: "Unique customer identifier."
+        data_tests:
+          - unique
+          - not_null
+      - name: first_name
+        description: "Customer first name."
+
+      - name: last_name
+        description: "Customer last name."
+
+      - name: signup_date
+        description: "Date when the customer registered."
+
+      - name: first_order_date
+        description: "Date and time of the first order."
+
+      - name: most_recent_order_date
+        description: "Date and time of the most recent order."
+
+      - name: number_of_orders
+        description: "Total number of customer orders."
+
+      - name: total_lifetime_value
+        description: "Total value of completed orders in USD."

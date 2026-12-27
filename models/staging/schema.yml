@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Cleaned and standardized customer data."
+    columns:
+      - name: customer_id
+        description: "Unique customer identifier."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_orders
+    description: "Standardized order data."
+    columns:
+      - name: status
+        description: "Current order status."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - completed
+                  - returned
+                  - placed
+                  - shipped
+      - name: order_id
+        description: "Unique order identifier."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_payments
+    description: "Standardized payment data."
+    columns:
+      - name: payment_id
+        description: "Unique payment identifier."
+        data_tests:
+          - unique
+          - not_null        

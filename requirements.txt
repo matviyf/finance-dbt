@@ -1,0 +1,4 @@
+dbt-core==1.10.23
+dbt-duckdb==1.10.0
+pandas
+numpy
